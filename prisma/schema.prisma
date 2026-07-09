@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String?
+  phone         String?
+  image         String?
+  role          String    @default("user") // user, admin, owner
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  bookings      Booking[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Studio {
+  id          String    @id @default(cuid())
+  name        String
+  location    String
+  description String?
+  image       String
+  price       Float
+  capacity    Int
+  facilities  String?   // JSON string: [{ name: string, icon: string }]
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  bookings    Booking[]
+}
+
+model Booking {
+  id              String   @id @default(cuid())
+  userId          String
+  studioId        String
+  promoId         String?
+  date            DateTime
+  startTime       String   // Format: "09:00"
+  endTime         String   // Format: "12:00"
+  duration        Int      // Durasi dalam jam
+  totalPrice      Float
+  discount        Float    @default(0)
+  status          String   @default("pending") // pending, confirmed, cancelled, completed
+  paymentStatus   String   @default("unpaid") // unpaid, pending, paid, failed, expired
+  paymentMethod   String?  // bank_transfer, gopay, shopeepay, etc
+  midtransOrderId String?  @unique
+  midtransToken   String?
+  paidAt          DateTime?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studio          Studio   @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  promo           Promo?   @relation(fields: [promoId], references: [id], onDelete: SetNull)
+}
+
+model Promo {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  discountType    String   // "percentage" | "fixed"
+  discountValue   Float
+  maxDiscount     Float?   // Only applicable for percentage
+  validFrom       DateTime?
+  validUntil      DateTime?
+  isActive        Boolean  @default(true)
+  maxUses         Int?
+  currentUses     Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  bookings        Booking[]
+}
