@@ -60,8 +60,8 @@ Platform sewa studio kreatif untuk dance, musik, dan fotografi.
 
 | Kategori | Teknologi |
 |----------|-----------|
-| **Framework** | Next.js 16 (App Router + Turbopack) |
-| **Database** | PostgreSQL + Prisma ORM |
+| **Framework** | Next.js 14 (App Router) |
+| **Database** | MySQL + Prisma ORM |
 | **Authentication** | NextAuth.js v5 |
 | **Payment** | Midtrans Snap & Core API |
 | **Styling** | Tailwind CSS |
@@ -76,7 +76,7 @@ Platform sewa studio kreatif untuk dance, musik, dan fotografi.
 ### 1. Buka Direktori Project
 
 ```bash
-cd "Sanggar Mimi"
+cd "Sanggar Mimi Fix"
 ```
 
 ### 2. Install Dependencies
@@ -87,19 +87,26 @@ npm install
 
 ### 3. Setup Environment Variables
 
-Buat file `.env` di root project:
+Salin file `.env.example` menjadi `.env.local` di root project:
+
+```bash
+cp .env.example .env.local
+```
+
+Kemudian, buka file `.env.local` dan sesuaikan nilainya:
 
 ```env
-DATABASE_URL="postgresql://user:password@host:5432/database"
-AUTH_SECRET="your-super-secret-key-min-32-characters"
+# Database Configuration
+DATABASE_URL="mysql://username:password@localhost:3306/sanggar_mimi_db"
 
-# Midtrans (Sandbox)
+# NextAuth Configuration
+NEXTAUTH_SECRET="your_nextauth_secret_key_min_32_characters"
+NEXTAUTH_URL="http://localhost:3000"
+
+# Midtrans Configuration (Sandbox untuk development)
 MIDTRANS_IS_PRODUCTION=false
-MIDTRANS_SERVER_KEY=SB-Mid-server-YOUR_SERVER_KEY
-MIDTRANS_CLIENT_KEY=SB-Mid-client-YOUR_CLIENT_KEY
-
-# App URL (untuk callback)
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+MIDTRANS_SERVER_KEY="your_midtrans_server_key"
+MIDTRANS_CLIENT_KEY="your_midtrans_client_key"
 ```
 
 ### 4. Setup Database
@@ -160,7 +167,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 ### 2. Dapatkan API Keys
 - Masuk ke **Settings > Access Keys**
 - Copy **Server Key** dan **Client Key**
-- Paste ke file `.env`
+- Paste ke file `.env.local`
 
 ### 3. Setup Webhook (Production)
 - Masuk ke **Settings > Configuration**
@@ -177,7 +184,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 ## 📁 Struktur Project
 
 ```
-ARTSYNC/
+SANGGAR-MIMI-FIX/
 ├── app/
 │   ├── admin/                 # Admin dashboard
 │   │   ├── bookings/          # Kelola booking
