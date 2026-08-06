@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function SecretPage() {
     return (
-        <div className="min-h-screen bg-[#0a0a0b] text-white flex items-center justify-center px-6 relative overflow-hidden">
+        <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 relative overflow-hidden">
             {/* Animated Background */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-1/4 left-1/4 w-[40%] h-[40%] bg-pink-600/20 rounded-full blur-[150px] animate-pulse"></div>

@@ -113,6 +113,33 @@ export async function GET(request: NextRequest) {
             ? ((thisMonthRevenue - lastMonthRevenue) / lastMonthRevenue) * 100
             : 0;
 
+        // Calculate day of the week statistics for the selected year
+        const dayStats = Array.from({ length: 7 }, (_, i) => {
+            const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            return {
+                dayIndex: i,
+                dayName: dayNames[i],
+                bookingsCount: 0,
+                revenue: 0,
+            };
+        });
+
+        const yearStart = new Date(year, 0, 1);
+        const yearEnd = new Date(year, 11, 31, 23, 59, 59);
+
+        // Filter bookings by year
+        const bookingsInYear = paidBookings.filter((b) => {
+            if (!b.date) return false;
+            const bookingDate = new Date(b.date);
+            return bookingDate >= yearStart && bookingDate <= yearEnd;
+        });
+
+        bookingsInYear.forEach((b) => {
+            const dayIndex = new Date(b.date).getDay();
+            dayStats[dayIndex].bookingsCount += 1;
+            dayStats[dayIndex].revenue += b.totalPrice;
+        });
+
         return NextResponse.json({
             totalRevenue,
             thisMonthRevenue,
@@ -121,6 +148,7 @@ export async function GET(request: NextRequest) {
             totalTransactions: paidBookings.length,
             monthlyRevenue,
             studioRevenue,
+            dayAnalysis: dayStats,
             recentTransactions,
             year,
         });
@@ -132,3 +160,5 @@ export async function GET(request: NextRequest) {
         );
     }
 }
+
+

@@ -40,7 +40,7 @@ export default async function CreativeLanding() {
   const validPromos = await getValidPromos();
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-white selection:bg-indigo-500 overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground selection:bg-indigo-500 overflow-x-hidden">
       {/* Animated Background Orbs */}
       <AnimatedBackground />
 

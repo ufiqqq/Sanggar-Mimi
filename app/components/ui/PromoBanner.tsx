@@ -67,16 +67,16 @@ export default function PromoBanner({ promos }: PromoBannerProps) {
                     transition={{ duration: 0.5, ease: "easeOut" }}
                     className="fixed top-28 left-1/2 -translate-x-1/2 z-40 w-[90%] max-w-4xl"
                 >
-                    <div className="relative bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 backdrop-blur-xl border border-purple-500/30 rounded-2xl px-4 py-3 sm:px-6 flex items-center justify-between shadow-[0_0_30px_-5px_rgba(168,85,247,0.2)] hover:border-purple-500/50 transition-all duration-300">
+                    <div className="relative bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 backdrop-blur-xl border border-purple-500/30 rounded-2xl px-4 py-3 sm:px-6 flex items-center justify-between shadow-[0_0_30px_-5px_rgba(168,85,247,0.2)] hover:border-purple-500/50 transition-all duration-300 light:bg-purple-50 light:from-purple-100/50 light:to-indigo-100/50 light:border-purple-200 light:shadow-md">
                         {/* Decorative background glow */}
                         <div className="absolute inset-0 bg-gradient-to-r from-purple-600/5 via-pink-600/5 to-indigo-600/5 rounded-2xl pointer-events-none" />
 
                         <div className="flex items-center gap-3 mr-4 overflow-hidden">
-                            <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                            <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 light:bg-purple-600 light:text-white light:border-purple-600">
                                 <Megaphone size={16} className="animate-pulse" />
                             </div>
-                            <div className="text-xs sm:text-sm font-medium text-gray-200 truncate">
-                                <span className="inline-flex items-center bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase mr-2">
+                            <div className="text-xs sm:text-sm font-medium text-gray-200 truncate light:text-slate-800">
+                                <span className="inline-flex items-center bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase mr-2 light:bg-purple-100 light:text-purple-700 light:border-purple-200">
                                     PROMO AKTIF
                                 </span>
                                 {promoText}! Dapatkan potongan otomatis saat booking.
@@ -94,7 +94,7 @@ export default function PromoBanner({ promos }: PromoBannerProps) {
                             </button>
                             <button
                                 onClick={() => setIsVisible(false)}
-                                className="text-gray-400 hover:text-white p-1 rounded-md hover:bg-white/10 transition"
+                                className="text-gray-400 hover:text-white p-1 rounded-md hover:bg-white/10 transition light:text-slate-500 light:hover:text-slate-800 light:hover:bg-slate-200"
                                 aria-label="Tutup Pengumuman"
                             >
                                 <X size={16} />

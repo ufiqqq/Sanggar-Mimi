@@ -242,7 +242,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
     const availableEndSlots = getAvailableEndSlots();
 
     return (
-        <form onSubmit={handleSubmit} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+        <form onSubmit={handleSubmit} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 light:bg-white light:border-slate-200 light:shadow-sm">
             {error && (
                 <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 mb-6 text-red-400 text-sm flex items-center gap-2">
                     <AlertCircle size={18} />
@@ -253,7 +253,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
             <div className="space-y-6">
                 {/* Date */}
                 <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                         <Calendar className="inline mr-2" size={16} />
                         Tanggal Booking
                     </label>
@@ -262,7 +262,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
                         value={formData.date}
                         onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                         min={getMinDate()}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-indigo-500 transition"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:focus:border-indigo-500"
                         required
                     />
                 </div>
@@ -278,7 +278,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
                 {/* Start Time */}
                 {formData.date && !isLoadingSlots && (
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                             <Clock className="inline mr-2" size={16} />
                             Jam Mulai
                         </label>
@@ -294,10 +294,10 @@ export default function BookingForm({ studio }: BookingFormProps) {
                                         onClick={() => !isBooked && handleStartTimeSelect(time)}
                                         disabled={isBooked}
                                         className={`py-2 px-3 rounded-lg text-sm font-medium transition relative ${isBooked
-                                                ? "bg-red-500/20 text-red-400 cursor-not-allowed line-through"
+                                                ? "bg-red-500/20 text-red-400 cursor-not-allowed line-through light:bg-red-50 light:text-red-500"
                                                 : isSelected
                                                     ? "bg-indigo-600 text-white"
-                                                    : "bg-white/5 text-gray-400 hover:bg-white/10"
+                                                    : "bg-white/5 text-gray-400 hover:bg-white/10 light:bg-slate-100 light:text-slate-600 light:hover:bg-slate-200"
                                             }`}
                                     >
                                         {time}
@@ -318,7 +318,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
                 {/* End Time */}
                 {formData.startTime && (
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                             <Clock className="inline mr-2" size={16} />
                             Jam Selesai
                         </label>
@@ -334,7 +334,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
                                         onClick={() => handleEndTimeSelect(time)}
                                         className={`py-2 px-3 rounded-lg text-sm font-medium transition ${isSelected
                                                 ? "bg-purple-600 text-white"
-                                                : "bg-white/5 text-gray-400 hover:bg-white/10"
+                                                : "bg-white/5 text-gray-400 hover:bg-white/10 light:bg-slate-100 light:text-slate-600 light:hover:bg-slate-200"
                                             }`}
                                     >
                                         <span>{time}</span>
@@ -353,7 +353,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
 
                 {/* Notes */}
                 <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                         <MessageSquare className="inline mr-2" size={16} />
                         Catatan (opsional)
                     </label>
@@ -361,25 +361,25 @@ export default function BookingForm({ studio }: BookingFormProps) {
                         value={formData.notes}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                         rows={3}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition resize-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition resize-none light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                         placeholder="Contoh: Latihan untuk acara wedding..."
                     />
                 </div>
 
                 {/* Summary */}
-                <div className="bg-indigo-600/10 border border-indigo-500/20 rounded-xl p-4">
-                    <h4 className="font-bold mb-3">Ringkasan Booking</h4>
-                    <div className="space-y-2 text-sm">
+                <div className="bg-indigo-600/10 border border-indigo-500/20 rounded-xl p-4 light:bg-indigo-50/50 light:border-indigo-100">
+                    <h4 className="font-bold mb-3 text-white light:text-indigo-950">Ringkasan Booking</h4>
+                    <div className="space-y-2 text-sm text-white light:text-slate-800">
                         <div className="flex justify-between">
-                            <span className="text-gray-400">Studio</span>
+                            <span className="text-gray-400 light:text-slate-500">Studio</span>
                             <span>{studio.name}</span>
                         </div>
                         <div className="flex justify-between">
-                            <span className="text-gray-400">Tanggal</span>
+                            <span className="text-gray-400 light:text-slate-500">Tanggal</span>
                             <span>{formData.date || "-"}</span>
                         </div>
                         <div className="flex justify-between">
-                            <span className="text-gray-400">Waktu</span>
+                            <span className="text-gray-400 light:text-slate-500">Waktu</span>
                             <span>
                                 {formData.startTime && formData.endTime
                                     ? `${formData.startTime} - ${formData.endTime}`
@@ -387,52 +387,52 @@ export default function BookingForm({ studio }: BookingFormProps) {
                             </span>
                         </div>
                         <div className="flex justify-between">
-                            <span className="text-gray-400">Durasi</span>
+                            <span className="text-gray-400 light:text-slate-500">Durasi</span>
                             <span>{duration > 0 ? `${duration} jam` : "-"}</span>
                         </div>
-                        <div className="flex justify-between pt-2 border-t border-indigo-500/20">
-                            <span className="text-gray-400">Harga per jam</span>
+                        <div className="flex justify-between pt-2 border-t border-indigo-500/20 light:border-indigo-100/70">
+                            <span className="text-gray-400 light:text-slate-500">Harga per jam</span>
                             <span>Rp {studio.price.toLocaleString("id-ID")}</span>
                         </div>
 
                         {duration > 0 && (
-                            <div className="pt-4 border-t border-indigo-500/20 mt-2">
+                            <div className="pt-4 border-t border-indigo-500/20 light:border-indigo-100/70 mt-2">
                                 {isValidatingPromo ? (
-                                    <p className="text-xs text-gray-400 flex items-center gap-2 py-2">
-                                        <Loader2 size={14} className="animate-spin text-indigo-400" />
+                                    <p className="text-xs text-gray-400 light:text-slate-500 flex items-center gap-2 py-2">
+                                        <Loader2 size={14} className="animate-spin text-indigo-400 light:text-indigo-600" />
                                         Mengecek diskon otomatis...
                                     </p>
                                 ) : promoData ? (
-                                    <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 text-xs text-green-400 flex items-center justify-between">
+                                    <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-3 text-xs text-green-400 flex items-center justify-between light:bg-green-50 light:border-green-200 light:text-green-700">
                                         <span>Diskon otomatis <strong>{promoData.code}</strong> aktif!</span>
                                         <span className="font-bold">- Rp {promoData.discount.toLocaleString("id-ID")}</span>
                                     </div>
                                 ) : promoError ? (
                                     <p className="text-red-400 text-xs mt-1">{promoError}</p>
                                 ) : (
-                                    <p className="text-xs text-gray-500 italic">
+                                    <p className="text-xs text-gray-500 light:text-slate-400 italic">
                                         Tidak ada promo aktif untuk durasi ini.
                                     </p>
                                 )}
                             </div>
                         )}
 
-                        <div className="pt-2 border-t border-indigo-500/20 mt-2">
+                        <div className="pt-2 border-t border-indigo-500/20 light:border-indigo-100/70 mt-2">
                             {promoData && (
-                                <div className="flex justify-between text-gray-400 mb-1">
+                                <div className="flex justify-between text-gray-400 light:text-slate-500 mb-1">
                                     <span>Subtotal</span>
                                     <span>Rp {originalPrice.toLocaleString("id-ID")}</span>
                                 </div>
                             )}
                             {promoData && (
-                                <div className="flex justify-between text-green-400 mb-2">
+                                <div className="flex justify-between text-green-400 light:text-green-600 mb-2">
                                     <span>Diskon Otomatis ({promoData.code})</span>
                                     <span>- Rp {promoData.discount.toLocaleString("id-ID")}</span>
                                 </div>
                             )}
                             <div className="flex justify-between text-lg font-bold">
                                 <span>Total</span>
-                                <span className="text-indigo-400">
+                                <span className="text-indigo-400 light:text-indigo-600">
                                     Rp {totalPrice.toLocaleString("id-ID")}
                                 </span>
                             </div>
@@ -444,7 +444,7 @@ export default function BookingForm({ studio }: BookingFormProps) {
                 <button
                     type="submit"
                     disabled={isLoading || !formData.date || !formData.startTime || !formData.endTime || duration <= 0}
-                    className="w-full bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 py-4 rounded-xl font-bold transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 py-4 rounded-xl font-bold text-white transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {isLoading ? (
                         <>

@@ -33,7 +33,7 @@ export default function StudiosSection({ studios }: StudiosSectionProps) {
                 <h2 className="text-4xl md:text-5xl font-black mb-4">
                     OUR <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">STUDIOS</span>
                 </h2>
-                <p className="text-gray-400 max-w-2xl mx-auto">
+                <p className="text-gray-400 light:text-slate-600 max-w-2xl mx-auto">
                     Pilih ruang kreasi yang sesuai dengan kebutuhanmu. Setiap studio dirancang untuk mengoptimalkan kreativitasmu.
                 </p>
             </div>

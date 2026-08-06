@@ -92,13 +92,31 @@ model Booking {
   midtransOrderId String?  @unique
   midtransToken   String?
   paidAt          DateTime?
-  notes           String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  notes               String?
+  rescheduleCount     Int      @default(0)
+  refundBankName      String?
+  refundAccountNumber String?
+  refundAccountName   String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  studio          Studio   @relation(fields: [studioId], references: [id], onDelete: Cascade)
-  promo           Promo?   @relation(fields: [promoId], references: [id], onDelete: SetNull)
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studio             Studio              @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  promo              Promo?              @relation(fields: [promoId], references: [id], onDelete: SetNull)
+  adminNotifications AdminNotification[]
+}
+
+model AdminNotification {
+  id        String   @id @default(cuid())
+  type      String   // "reschedule" | "refund"
+  title     String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  bookingId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 }
 
 model Promo {

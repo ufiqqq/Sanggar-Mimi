@@ -64,7 +64,7 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0a0a0b] text-white flex items-center justify-center px-6 relative overflow-hidden">
+        <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 relative overflow-hidden">
             {/* Background Orbs */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-purple-600/20 rounded-full blur-[120px] animate-pulse"></div>
@@ -80,15 +80,15 @@ export default function RegisterPage() {
                 {/* Logo */}
                 <Link href="/" className="flex items-center justify-center gap-2 mb-8">
                     <img src="/favicon.png" alt="SANGGAR MIMI" className="w-10 h-10 rounded-lg" />
-                    <span className="font-black tracking-tighter text-2xl">
-                        SANGGAR <span className="text-indigo-400">MIMI</span>
+                    <span className="font-black tracking-tighter text-2xl text-white light:text-slate-900">
+                        SANGGAR <span className="text-indigo-400 light:text-indigo-600">MIMI</span>
                     </span>
                 </Link>
 
                 {/* Register Card */}
-                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
-                    <h1 className="text-2xl font-bold text-center mb-2">Daftar Akun</h1>
-                    <p className="text-gray-400 text-center mb-8">
+                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl light:bg-white light:border-slate-200 light:shadow-xl transition-all duration-300">
+                    <h1 className="text-2xl font-bold text-center mb-2 text-white light:text-slate-900">Daftar Akun</h1>
+                    <p className="text-gray-400 light:text-slate-500 text-center mb-8">
                         Buat akun untuk mulai menyewa studio
                     </p>
 
@@ -117,7 +117,7 @@ export default function RegisterPage() {
 
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                         Nama Lengkap
                                     </label>
                                     <div className="relative">
@@ -126,7 +126,7 @@ export default function RegisterPage() {
                                             type="text"
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                             placeholder="John Doe"
                                             required
                                         />
@@ -134,7 +134,7 @@ export default function RegisterPage() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                         Email
                                     </label>
                                     <div className="relative">
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                                             type="email"
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                             placeholder="email@example.com"
                                             required
                                         />
@@ -151,7 +151,7 @@ export default function RegisterPage() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                         No. Telepon
                                     </label>
                                     <div className="relative">
@@ -160,7 +160,7 @@ export default function RegisterPage() {
                                             type="tel"
                                             value={formData.phone}
                                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                             placeholder="08123456789"
                                             required
                                         />
@@ -168,7 +168,7 @@ export default function RegisterPage() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                         Password
                                     </label>
                                     <div className="relative">
@@ -177,7 +177,7 @@ export default function RegisterPage() {
                                             type="password"
                                             value={formData.password}
                                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                             placeholder="••••••••"
                                             required
                                         />
@@ -185,7 +185,7 @@ export default function RegisterPage() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                                    <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                         Konfirmasi Password
                                     </label>
                                     <div className="relative">
@@ -194,7 +194,7 @@ export default function RegisterPage() {
                                             type="password"
                                             value={formData.confirmPassword}
                                             onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition"
+                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                             placeholder="••••••••"
                                             required
                                         />
@@ -223,9 +223,9 @@ export default function RegisterPage() {
                     )}
                 </div>
 
-                <p className="text-center text-gray-400 text-sm mt-6">
+                <p className="text-center text-gray-400 light:text-slate-600 text-sm mt-6">
                     Sudah punya akun?{" "}
-                    <Link href="/login" className="text-indigo-400 hover:text-indigo-300 transition font-medium">
+                    <Link href="/login" className="text-indigo-400 light:text-indigo-600 hover:text-indigo-300 transition font-medium">
                         Masuk di sini
                     </Link>
                 </p>

@@ -34,7 +34,7 @@ export default async function DashboardLayout({
                 strategy="lazyOnload"
             />
 
-            <div className="min-h-screen bg-[#0a0a0b] text-white flex">
+            <div className="min-h-screen bg-background text-foreground flex">
                 <DashboardSidebar user={session.user} />
                 <main className="flex-1 p-6 lg:p-8 overflow-auto">
                     {children}

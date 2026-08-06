@@ -10,6 +10,7 @@ export async function GET(
         const { id: studioId } = await params;
         const searchParams = request.nextUrl.searchParams;
         const dateStr = searchParams.get("date");
+        const excludeBookingId = searchParams.get("excludeBookingId");
 
         if (!dateStr) {
             return NextResponse.json(
@@ -38,16 +39,22 @@ export async function GET(
             },
         });
 
+        const whereClause: any = {
+            studioId,
+            date: {
+                gte: date,
+                lt: nextDay,
+            },
+            status: { in: ["pending", "confirmed"] },
+        };
+
+        if (excludeBookingId) {
+            whereClause.id = { not: excludeBookingId };
+        }
+
         // Get all bookings for this studio on this date
         const bookings = await prisma.booking.findMany({
-            where: {
-                studioId,
-                date: {
-                    gte: date,
-                    lt: nextDay,
-                },
-                status: { in: ["pending", "confirmed"] },
-            },
+            where: whereClause,
             select: {
                 startTime: true,
                 endTime: true,

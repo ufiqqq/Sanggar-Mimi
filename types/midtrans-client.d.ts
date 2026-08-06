@@ -50,6 +50,7 @@ declare module "midtrans-client" {
         transaction: {
             status(orderId: string): Promise<any>;
             cancel(orderId: string): Promise<any>;
+            refund(orderId: string, parameter?: any): Promise<any>;
         };
     }
 

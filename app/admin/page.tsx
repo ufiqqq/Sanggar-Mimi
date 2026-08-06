@@ -66,7 +66,7 @@ export default async function AdminDashboard() {
         <div className="max-w-7xl mx-auto">
             <div className="mb-8">
                 <h1 className="text-3xl font-bold">Dashboard</h1>
-                <p className="text-gray-400 mt-1">Selamat datang di Admin Dashboard SANGGAR MIMI</p>
+                <p className="text-gray-400 light:text-slate-500 mt-1">Selamat datang di Admin Dashboard SANGGAR MIMI</p>
             </div>
 
             {/* Stats Grid */}
@@ -76,39 +76,39 @@ export default async function AdminDashboard() {
                     return (
                         <div
                             key={i}
-                            className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6"
+                            className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 light:bg-white light:border-slate-200 light:shadow-sm"
                         >
                             <div className="flex items-center justify-between mb-4">
                                 <div className={`w-12 h-12 rounded-xl bg-linear-to-br ${stat.color} flex items-center justify-center`}>
                                     <Icon size={24} className="text-white" />
                                 </div>
                             </div>
-                            <p className="text-gray-400 text-sm">{stat.label}</p>
-                            <p className="text-2xl font-bold mt-1">{stat.value}</p>
+                            <p className="text-gray-400 light:text-slate-500 text-sm">{stat.label}</p>
+                            <p className="text-2xl font-bold mt-1 text-white light:text-slate-900">{stat.value}</p>
                         </div>
                     );
                 })}
             </div>
 
             {/* Recent Studios */}
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 light:bg-white light:border-slate-200 light:shadow-sm">
                 <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold">Studio Terbaru</h2>
+                    <h2 className="text-xl font-bold text-white light:text-slate-900">Studio Terbaru</h2>
                     <Link
                         href="/admin/studios"
-                        className="text-indigo-400 hover:text-indigo-300 text-sm font-medium transition"
+                        className="text-indigo-400 hover:text-indigo-300 text-sm font-medium transition light:text-indigo-600 light:hover:text-indigo-500"
                     >
                         Lihat Semua →
                     </Link>
                 </div>
 
                 {recentStudios.length === 0 ? (
-                    <p className="text-gray-400 text-center py-8">Belum ada studio</p>
+                    <p className="text-gray-400 light:text-slate-500 text-center py-8">Belum ada studio</p>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr className="text-left text-gray-400 text-sm border-b border-white/10">
+                                <tr className="text-left text-gray-400 light:text-slate-500 text-sm border-b border-white/10 light:border-slate-100">
                                     <th className="pb-4 font-medium">Studio</th>
                                     <th className="pb-4 font-medium">Lokasi</th>
                                     <th className="pb-4 font-medium">Kapasitas</th>
@@ -116,9 +116,9 @@ export default async function AdminDashboard() {
                                     <th className="pb-4 font-medium">Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/5">
+                            <tbody className="divide-y divide-white/5 light:divide-slate-100">
                                 {recentStudios.map((studio: Studio) => (
-                                    <tr key={studio.id}>
+                                    <tr key={studio.id} className="text-white light:text-slate-800">
                                         <td className="py-4">
                                             <div className="flex items-center gap-3">
                                                 <img
@@ -129,16 +129,16 @@ export default async function AdminDashboard() {
                                                 <span className="font-medium">{studio.name}</span>
                                             </div>
                                         </td>
-                                        <td className="py-4 text-gray-400">{studio.location}</td>
-                                        <td className="py-4 text-gray-400">{studio.capacity} orang</td>
-                                        <td className="py-4 text-gray-400">
+                                        <td className="py-4 text-gray-400 light:text-slate-500">{studio.location}</td>
+                                        <td className="py-4 text-gray-400 light:text-slate-500">{studio.capacity} orang</td>
+                                        <td className="py-4 text-gray-400 light:text-slate-500">
                                             Rp {studio.price.toLocaleString("id-ID")}
                                         </td>
                                         <td className="py-4">
                                             <span
-                                                className={`px-3 py-1 rounded-full text-xs font-medium ${studio.isActive
-                                                    ? "bg-green-500/10 text-green-400"
-                                                    : "bg-red-500/10 text-red-400"
+                                                className={`px-3 py-1 rounded-full text-xs font-medium border ${studio.isActive
+                                                    ? "bg-green-500/10 text-green-400 border-green-500/20 light:bg-green-50 light:text-green-600 light:border-green-200"
+                                                    : "bg-red-500/10 text-red-400 border-red-500/20 light:bg-red-50 light:text-red-600 light:border-red-200"
                                                     }`}
                                             >
                                                 {studio.isActive ? "Aktif" : "Nonaktif"}

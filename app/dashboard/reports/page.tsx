@@ -105,32 +105,32 @@ export default function ReportsPage() {
         <div className="space-y-6">
             {/* Header */}
             <div className="flex items-center gap-3">
-                <FileText className="w-8 h-8 text-indigo-400" />
+                <FileText className="w-8 h-8 text-indigo-400 light:text-indigo-600" />
                 <div>
-                    <h1 className="text-2xl font-bold text-white">Laporan Keuangan</h1>
-                    <p className="text-gray-400">Unduh laporan bulanan untuk analisis bisnis</p>
+                    <h1 className="text-2xl font-bold text-white light:text-slate-900">Laporan Keuangan</h1>
+                    <p className="text-gray-400 light:text-slate-500">Unduh laporan bulanan untuk analisis bisnis</p>
                 </div>
             </div>
 
             {/* Report Generator */}
-            <div className="bg-[#0f0f10] border border-white/10 rounded-xl p-6">
-                <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <div className="bg-[#0f0f10] border border-white/10 rounded-xl p-6 light:bg-white light:border-slate-200 light:shadow-sm">
+                <h2 className="text-lg font-semibold text-white light:text-slate-900 mb-4 flex items-center gap-2">
                     <Calendar className="w-5 h-5" />
                     Pilih Periode Laporan
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                             Bulan
                         </label>
                         <select
                             value={selectedMonth}
                             onChange={(e) => setSelectedMonth(parseInt(e.target.value))}
-                            className="w-full px-4 py-2 bg-[#1a1a1a] border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full px-4 py-2 bg-[#1a1a1a] border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 light:bg-slate-50 light:border-slate-200 light:text-slate-900"
                         >
                             {months.map((month) => (
-                                <option key={month.value} value={month.value}>
+                                <option key={month.value} value={month.value} className="text-slate-900">
                                     {month.label}
                                 </option>
                             ))}
@@ -138,16 +138,16 @@ export default function ReportsPage() {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                             Tahun
                         </label>
                         <select
                             value={selectedYear}
                             onChange={(e) => setSelectedYear(parseInt(e.target.value))}
-                            className="w-full px-4 py-2 bg-[#1a1a1a] border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full px-4 py-2 bg-[#1a1a1a] border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 light:bg-slate-50 light:border-slate-200 light:text-slate-900"
                         >
                             {years.map((year) => (
-                                <option key={year} value={year}>
+                                <option key={year} value={year} className="text-slate-900">
                                     {year}
                                 </option>
                             ))}
@@ -155,17 +155,17 @@ export default function ReportsPage() {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
+                        <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                             Sanggar (Opsional)
                         </label>
                         <select
                             value={selectedStudioId}
                             onChange={(e) => setSelectedStudioId(e.target.value)}
-                            className="w-full px-4 py-2 bg-[#1a1a1a] border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full px-4 py-2 bg-[#1a1a1a] border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 light:bg-slate-50 light:border-slate-200 light:text-slate-900"
                         >
-                            <option value="">Semua Sanggar</option>
+                            <option value="" className="text-slate-900">Semua Sanggar</option>
                             {studios.map((studio) => (
-                                <option key={studio.id} value={studio.id}>
+                                <option key={studio.id} value={studio.id} className="text-slate-900">
                                     {studio.name}
                                 </option>
                             ))}
@@ -176,7 +176,7 @@ export default function ReportsPage() {
                         <button
                             onClick={handleDownload}
                             disabled={isDownloading}
-                            className="w-full px-6 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-600 text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+                            className="w-full px-6 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-600 text-white rounded-lg font-medium transition flex items-center justify-center gap-2 cursor-pointer"
                         >
                             {isDownloading ? (
                                 <>
@@ -193,16 +193,16 @@ export default function ReportsPage() {
                     </div>
                 </div>
 
-                <div className="text-sm text-gray-400">
+                <div className="text-sm text-gray-400 light:text-slate-500">
                     <p>Laporan akan berisi data transaksi yang telah dibayar pada periode yang dipilih.</p>
                     <p className="mt-1">Format: CSV - dapat dibuka dengan Excel, Google Sheets, atau aplikasi spreadsheet lainnya.</p>
                 </div>
             </div>
 
             {/* Info */}
-            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
-                <h3 className="text-blue-400 font-medium mb-2">Informasi</h3>
-                <ul className="text-sm text-gray-300 space-y-1">
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 light:bg-blue-50 light:border-blue-200">
+                <h3 className="text-blue-400 font-medium mb-2 light:text-blue-700">Informasi</h3>
+                <ul className="text-sm text-gray-300 space-y-1 light:text-slate-700">
                     <li>• Laporan hanya menampilkan booking yang sudah dibayar</li>
                     <li>• Data dihitung berdasarkan tanggal pembayaran</li>
                     <li>• Laporan dibuat oleh admin dan dapat diakses oleh owner</li>

@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body
-        className={`${inter.variable} antialiased`}
+        className={`${inter.variable} antialiased bg-background text-foreground transition-colors duration-300`}
       >
         <Providers>{children}</Providers>
       </body>

@@ -155,7 +155,7 @@ Buka [http://localhost:3000](http://localhost:3000) di browser.
 - `andi@example.com`
 - `maya@example.com`
 - `reza@example.com`
-
+- `dhanyr0@gmail.com`
 ---
 
 ## 💳 Setup Midtrans

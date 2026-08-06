@@ -50,7 +50,7 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0a0a0b] text-white flex items-center justify-center px-6 relative overflow-hidden">
+        <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 relative overflow-hidden">
             {/* Background Orbs */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-indigo-600/20 rounded-full blur-[120px] animate-pulse"></div>
@@ -66,15 +66,15 @@ export default function LoginPage() {
                 {/* Logo */}
                 <Link href="/" className="flex items-center justify-center gap-2 mb-8">
                     <img src="/favicon.png" alt="SANGGAR MIMI" className="w-10 h-10 rounded-lg" />
-                    <span className="font-black tracking-tighter text-2xl">
-                        SANGGAR <span className="text-indigo-400">MIMI</span>
+                    <span className="font-black tracking-tighter text-2xl text-white light:text-slate-900">
+                        SANGGAR <span className="text-indigo-400 light:text-indigo-600">MIMI</span>
                     </span>
                 </Link>
 
                 {/* Login Card */}
-                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
-                    <h1 className="text-2xl font-bold text-center mb-2">Selamat Datang</h1>
-                    <p className="text-gray-400 text-center mb-8">
+                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl light:bg-white light:border-slate-200 light:shadow-xl transition-all duration-300">
+                    <h1 className="text-2xl font-bold text-center mb-2 text-white light:text-slate-900">Selamat Datang</h1>
+                    <p className="text-gray-400 light:text-slate-500 text-center mb-8">
                         Masuk ke akun Anda
                     </p>
 
@@ -91,7 +91,7 @@ export default function LoginPage() {
 
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                 Email
                             </label>
                             <div className="relative">
@@ -100,7 +100,7 @@ export default function LoginPage() {
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                     placeholder="admin@sanggarmimi.com"
                                     required
                                 />
@@ -108,7 +108,7 @@ export default function LoginPage() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2">
+                            <label className="block text-sm font-medium text-gray-300 light:text-slate-700 mb-2">
                                 Password
                             </label>
                             <div className="relative">
@@ -117,7 +117,7 @@ export default function LoginPage() {
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition light:bg-slate-50 light:border-slate-200 light:text-slate-900 light:placeholder-slate-400"
                                     placeholder="••••••••"
                                     required
                                 />
@@ -146,17 +146,17 @@ export default function LoginPage() {
                     {/* Divider - siap untuk OAuth nanti */}
                     <div className="relative my-8">
                         <div className="absolute inset-0 flex items-center">
-                            <div className="w-full border-t border-white/10"></div>
+                            <div className="w-full border-t border-white/10 light:border-slate-200"></div>
                         </div>
                         <div className="relative flex justify-center text-sm">
-                            <span className="px-4 bg-[#0a0a0b] text-gray-500">atau</span>
+                            <span className="px-4 bg-[#0a0a0b] text-gray-500 light:bg-white light:text-slate-400">atau</span>
                         </div>
                     </div>
 
                     {/* Google OAuth Button - disabled untuk sekarang */}
                     <button
                         disabled
-                        className="w-full bg-white/5 border border-white/10 text-gray-400 font-medium py-3 rounded-xl transition flex items-center justify-center gap-2 opacity-50 cursor-not-allowed"
+                        className="w-full bg-white/5 border border-white/10 text-gray-400 font-medium py-3 rounded-xl transition flex items-center justify-center gap-2 opacity-50 cursor-not-allowed light:bg-slate-50 light:border-slate-200 light:text-slate-400"
                     >
                         <svg className="w-5 h-5" viewBox="0 0 24 24">
                             <path
@@ -180,14 +180,14 @@ export default function LoginPage() {
                     </button>
                 </div>
 
-                <p className="text-center text-gray-400 text-sm mt-6">
+                <p className="text-center text-gray-400 light:text-slate-600 text-sm mt-6">
                     Belum punya akun?{" "}
-                    <Link href="/register" className="text-indigo-400 hover:text-indigo-300 transition font-medium">
+                    <Link href="/register" className="text-indigo-400 light:text-indigo-600 hover:text-indigo-300 transition font-medium">
                         Daftar di sini
                     </Link>
                 </p>
-                <p className="text-center text-gray-500 text-sm mt-3">
-                    <Link href="/" className="hover:text-gray-400 transition">
+                <p className="text-center text-gray-500 light:text-slate-400 text-sm mt-3">
+                    <Link href="/" className="hover:text-gray-400 light:hover:text-slate-600 transition">
                         ← Kembali ke Beranda
                     </Link>
                 </p>

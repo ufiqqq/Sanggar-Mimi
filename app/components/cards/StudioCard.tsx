@@ -26,7 +26,7 @@ export default function StudioCard({
         <motion.div
             variants={variants}
             whileHover={{ y: -10 }}
-            className="relative group aspect-[16/12] overflow-hidden rounded-[2rem] border border-white/10 bg-white/5"
+            className="relative group aspect-[16/12] overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 light:bg-white light:border-slate-200 light:shadow-sm"
         >
             <img
                 src={image}
@@ -38,7 +38,7 @@ export default function StudioCard({
             <div className="absolute bottom-0 left-0 right-0 p-6">
                 {/* Price Badge */}
                 <div className="absolute top-4 right-4">
-                    <div className="bg-indigo-600/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold">
+                    <div className="bg-indigo-600/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold text-white">
                         Rp {price.toLocaleString("id-ID")}/jam
                     </div>
                 </div>
@@ -46,9 +46,9 @@ export default function StudioCard({
                 {/* Info */}
                 <div className="flex justify-between items-end">
                     <div>
-                        <p className="text-indigo-400 font-bold text-sm mb-1 uppercase tracking-widest">{location}</p>
-                        <h3 className="text-2xl font-black tracking-tighter mb-2">{name}</h3>
-                        <div className="flex items-center gap-4 text-sm text-gray-400">
+                        <p className="text-indigo-300 font-bold text-sm mb-1 uppercase tracking-widest">{location}</p>
+                        <h3 className="text-2xl font-black tracking-tighter mb-2 text-white">{name}</h3>
+                        <div className="flex items-center gap-4 text-sm text-gray-300">
                             <span className="flex items-center gap-1">
                                 <Users size={14} />
                                 {capacity} orang
